@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3001/api/places/search?q=albert%20heijn%20amsterdam)",
+      "Bash(curl -s -H \"User-Agent: FoodTrail/1.0 \\(local app\\)\" \"https://nominatim.openstreetmap.org/search?q=restaurant%20amsterdam&format=jsonv2&addressdetails=1&limit=5&accept-language=nl\")",
+      "Bash(python -c ' *)",
+      "Bash(curl -s \"http://localhost:3001/api/places/search?q=restaurant%20amsterdam\")",
+      "Bash(python -c \"import sys,json;d=json.load\\(sys.stdin\\)['results'];print\\(len\\(d\\),[r['name'] for r in d[:5]]\\)\")",
+      "Bash(curl -s -H \"User-Agent: FoodTrail/1.0 \\(local app\\)\" \"https://nominatim.openstreetmap.org/search?q=mcdonalds%20amsterdam&format=jsonv2&addressdetails=1&limit=5\")",
+      "Bash(curl -s \"http://localhost:3001/api/places/search?q=the%20seafood%20bar%20amsterdam\")",
+      "Bash(python -c \"import sys,json;d=json.load\\(sys.stdin\\)['results'];print\\(len\\(d\\),[r['name']+' | '+r['address'][:40] for r in d[:4]]\\)\")",
+      "Bash(curl -s \"http://localhost:3001/api/places/search?q=Kalverstraat%20Amsterdam&mode=address\")",
+      "Bash(python -c \"import sys,json;d=json.load\\(sys.stdin\\)['results'];print\\(len\\(d\\),[r['name']+' | '+r['address'][:45] for r in d[:4]]\\)\")",
+      "Bash(curl -s \"http://localhost:3001/api/places/search?q=Kalverstraat%20Amsterdam\")",
+      "Bash(python -c \"import sys,json;d=json.load\\(sys.stdin\\)['results'];print\\(len\\(d\\),'food-resultaten'\\)\")",
+      "Bash(powershell -Command ' *)",
+      "Bash(powershell -Command \"\\(Get-NetTCPConnection -State Listen -LocalPort 5173,5174 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty LocalPort | Sort-Object -Unique\\) -join ','\")",
+      "Bash(cat)",
+      "Bash(node cleanup.mjs)",
+      "Bash(rm cleanup.mjs)",
+      "Bash(powershell -Command 'foreach \\($p in 3001,5173,5174\\) { $c = Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue; foreach \\($x in $c\\) { Stop-Process -Id $x.OwningProcess -Force -ErrorAction SilentlyContinue } }; Start-Sleep -Milliseconds 700; '\\\\''poorten vrij'\\\\''')",
+      "Bash(curl -s \"http://localhost:3001/api/places/nearby?bbox=52.366,4.888,52.376,4.902\")",
+      "Bash(curl -s \"http://localhost:3001/api/places/nearby?bbox=51,4,53,6\")",
+      "Bash(python -c \"import sys,json;d=json.load\\(sys.stdin\\);print\\('tooWide=',d.get\\('tooWide'\\),'places=',len\\(d.get\\('places',[]\\)\\)\\)\")",
+      "Bash(grep -iA3 \"Overpass error\" \"C:\\\\Users\\\\Luuk\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-Luuk-Documents-Projects-FoodTrail\\\\17251ef2-bfd7-4091-8475-9ca55d6d1dac\\\\tasks\\\\bzpl7jmd0.output\")",
+      "Bash(curl -s -o /tmp/n2.json -w \"HTTP %{http_code}\\\\n\" \"http://localhost:3001/api/places/nearby?bbox=52.366,4.888,52.376,4.902\")",
+      "Bash(python -c \"import json;d=json.load\\(open\\('/tmp/n2.json'\\)\\);p=d.get\\('places',[]\\);print\\('aantal:',len\\(p\\)\\);[print\\(' -',x['name'],'|',x.get\\('cuisine'\\)\\) for x in p[:6]]\")",
+      "Bash(python -c \"import sys,json;d=json.load\\(sys.stdin\\);p=d.get\\('places',[]\\);print\\('aantal eetgelegenheden:',len\\(p\\)\\);[print\\(' -',x['name'],'|',x.get\\('amenity'\\),'|',x.get\\('cuisine'\\),'|',x['address'][:35]\\) for x in p[:8]]\")",
+      "PowerShell(foreach \\($p in 3001,5173,5174\\) { Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue } }; \"vrij\")",
+      "Bash(curl -s -w \"\\\\nHTTP %{http_code}\\\\n\" \"http://localhost:3001/api/places/nearby?bbox=52.088,5.112,52.096,5.126\")",
+      "Bash(python -c \"import sys;raw=sys.stdin.read\\(\\);body,code=raw.rsplit\\('HTTP',1\\);import json;d=json.loads\\(body\\);print\\('HTTP',code.strip\\(\\),'| zonder login | eetgelegenheden:',len\\(d.get\\('places',[]\\)\\), [p['name'] for p in d.get\\('places',[]\\)[:4]]\\)\")"
+    ]
+  }
+}

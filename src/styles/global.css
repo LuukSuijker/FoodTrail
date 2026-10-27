@@ -1,0 +1,422 @@
+/* ============================================================
+   FoodTrail — Design System
+   Palet: Terracotta · Deep Teal · Amber · warm off-white
+   ============================================================ */
+
+:root {
+  /* Merkkleuren */
+  --brand: #e4572e;
+  --brand-dark: #c2410c;
+  --brand-soft: #fbe6dd;
+  --teal: #17877a;
+  --teal-dark: #0f5f56;
+  --teal-soft: #d8efeb;
+  --amber: #ffc145;
+  --amber-dark: #e0a520;
+
+  /* Oppervlakken (licht) */
+  --bg: #fbf6f0;
+  --surface: #ffffff;
+  --surface-2: #f4ece3;
+  --border: #ece1d5;
+  --border-strong: #dccbb9;
+
+  /* Tekst */
+  --ink: #2b2420;
+  --muted: #8a7c6f;
+  --on-brand: #fff7f2;
+
+  /* Feedback */
+  --danger: #d64545;
+  --success: #2f9e6f;
+
+  /* Vorm & schaduw */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 1px 2px rgba(43, 36, 32, 0.06), 0 1px 3px rgba(43, 36, 32, 0.08);
+  --shadow-md: 0 4px 14px rgba(43, 36, 32, 0.1);
+  --shadow-lg: 0 18px 48px rgba(43, 36, 32, 0.16);
+
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #17120f;
+  --surface: #211a15;
+  --surface-2: #2b221b;
+  --border: #362b23;
+  --border-strong: #473a30;
+  --ink: #f5ede4;
+  --muted: #b0a294;
+  --brand-soft: #3a241b;
+  --teal-soft: #14322e;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.4em;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+/* Knoppen */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.92rem;
+  background: var(--surface-2);
+  color: var(--ink);
+  transition: transform 0.08s, background 0.15s, box-shadow 0.15s;
+}
+.btn:hover {
+  background: var(--border);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.btn-primary:hover {
+  background: var(--brand-dark);
+}
+.btn-teal {
+  background: var(--teal);
+  color: #fff;
+}
+.btn-teal:hover {
+  background: var(--teal-dark);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border-strong);
+}
+.btn-ghost:hover {
+  background: var(--surface-2);
+}
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: transparent;
+}
+.btn-danger:hover {
+  background: rgba(214, 69, 69, 0.1);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-block {
+  width: 100%;
+}
+.btn-sm {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+/* Kaart-oppervlak */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Chips / badges */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.chip-brand {
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+.chip-teal {
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+}
+
+/* Helpers */
+.muted {
+  color: var(--muted);
+}
+.row {
+  display: flex;
+  gap: 0.75rem;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.error-banner {
+  background: rgba(214, 69, 69, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(214, 69, 69, 0.3);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--border);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Leaflet marker-pin (aangepast) */
+.ft-pin {
+  background: none;
+  border: none;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Leaflet popups in het thema */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+}
+.leaflet-container {
+  font-family: var(--font);
+}
+/* Onderste tab-balk (mobiel) */
+.top-nav {
+  display: flex;
+  gap: 4px;
+  margin-left: 8px;
+}
+.landing-link {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.landing-link:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .landing-nav {
+    display: none !important;
+  }
+}
+.bottom-nav {
+  display: none;
+}
+.logout-icon {
+  display: none;
+}
+.map-shell {
+  height: calc(100vh - 64px);
+}
+
+/* Responsief */
+@media (max-width: 900px) {
+  .nav-label {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Header wordt slank: hoofdnavigatie verhuist naar onderbalk */
+  .top-nav {
+    display: none;
+  }
+  .logout-text {
+    display: none;
+  }
+  .logout-icon {
+    display: inline;
+    font-size: 1.05rem;
+  }
+  .app-header {
+    gap: 8px !important;
+    padding: 0 0.85rem !important;
+  }
+
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1500;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 12px rgba(43, 36, 32, 0.08);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .bottom-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0.5rem 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+  .bottom-nav a .bn-icon {
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+
+  /* Ruimte onder pagina-inhoud zodat de balk niets afdekt */
+  .page {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0)) !important;
+  }
+  .map-shell {
+    height: calc(100vh - 64px - 56px - env(safe-area-inset-bottom, 0));
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .filters > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 440px) {
+  .filters {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.cols-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+.auth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 820px) {
+  .cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .auth-grid {
+    grid-template-columns: 1fr;
+  }
+  .auth-hero {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .add-label {
+    display: none;
+  }
+  .brand-text {
+    display: none;
+  }
+}
