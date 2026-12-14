@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MapContainer, Marker, Popup, useMap, useMapEvents } from "react-leaflet";
 import BaseTiles from "../components/BaseTiles";
-import MarkerClusterGroup from "react-leaflet-cluster";
+import MarkerClusterGroupImport from "react-leaflet-cluster";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import type { LatLngBoundsExpression } from "leaflet";
@@ -13,6 +13,11 @@ import AddVisitModal from "../components/AddVisitModal";
 import EditVisitModal from "../components/EditVisitModal";
 import { cuisineEmoji, formatDate } from "../utils";
 import type { NearbyPlace, SelectedPlace, Visit } from "../types";
+
+// react-leaflet-cluster is pure CommonJS; Vite 8 levert in dev soms het module-object
+// ({ default: Component }) i.p.v. de component zelf. Beide vormen afvangen.
+const MarkerClusterGroup = ((MarkerClusterGroupImport as unknown as { default?: typeof MarkerClusterGroupImport })
+  .default ?? MarkerClusterGroupImport) as typeof MarkerClusterGroupImport;
 
 const NEARBY_ZOOM = 15; // vanaf dit zoomniveau tonen we nabije restaurants
 
