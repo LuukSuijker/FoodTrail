@@ -88,7 +88,7 @@ export default function ProfilePage() {
     try {
       await api.updatePassword(curPw, newPw);
       setCurPw(""); setNewPw("");
-      setPwMsg({ type: "ok", text: "Wachtwoord gewijzigd." });
+      setPwMsg({ type: "ok", text: "Wachtwoord gewijzigd. Andere apparaten zijn uitgelogd." });
     } catch (err) { setPwMsg({ type: "err", text: (err as Error).message }); }
     finally { setBusy(false); }
   };
@@ -194,7 +194,7 @@ export default function ProfilePage() {
           </div>
           <div>
             <label>Nieuw wachtwoord</label>
-            <input type="password" value={newPw} onChange={(e) => setNewPw(e.target.value)} placeholder="Minstens 6 tekens" />
+            <input type="password" value={newPw} onChange={(e) => setNewPw(e.target.value)} placeholder="Minstens 8 tekens" minLength={8} />
           </div>
           <Feedback msg={pwMsg} />
           <div><button className="btn btn-primary btn-sm" disabled={busy || !curPw || !newPw}>Wachtwoord wijzigen</button></div>
@@ -203,7 +203,22 @@ export default function ProfilePage() {
 
       {/* Sessie */}
       <Section title="Sessie">
-        <button className="btn btn-ghost" onClick={logout}>Uitloggen</button>
+        <div className="row" style={{ flexWrap: "wrap" }}>
+          <button className="btn btn-ghost" onClick={logout}>Uitloggen</button>
+          <button
+            className="btn btn-ghost"
+            onClick={async () => {
+              if (!confirm("Op alle apparaten uitloggen, inclusief dit apparaat?")) return;
+              await api.logoutAll();
+              window.location.href = "/";
+            }}
+          >
+            Uitloggen op alle apparaten
+          </button>
+        </div>
+        <p className="muted" style={{ fontSize: "0.8rem", marginBottom: 0 }}>
+          Gebruik dit als je denkt dat iemand anders toegang heeft tot je account.
+        </p>
       </Section>
 
       {/* Gevarenzone */}

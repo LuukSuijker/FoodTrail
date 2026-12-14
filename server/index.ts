@@ -1,5 +1,6 @@
 import express from "express";
 import cookieParser from "cookie-parser";
+import helmet from "helmet";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { existsSync } from "node:fs";
@@ -16,8 +17,41 @@ import { uploadsRouter } from "./routes/uploads.js";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = Number(process.env.PORT) || 3001;
+const IS_PROD = process.env.NODE_ENV === "production";
 
-app.use(express.json());
+// Achter een reverse proxy (de meeste hosting) ziet de server anders alle bezoekers als
+// hetzelfde IP-adres, waardoor iedereen één limiet deelt. Bijv. TRUST_PROXY=1 (één proxy).
+if (process.env.TRUST_PROXY) {
+  const v = process.env.TRUST_PROXY;
+  app.set("trust proxy", /^\d+$/.test(v) ? Number(v) : v);
+}
+
+// Security-headers. De CSP staat alleen toe wat de app echt nodig heeft:
+// eigen scripts, kaartdata van OpenFreeMap en de MapLibre-worker.
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'"], // React gebruikt inline style-attributen
+        imgSrc: ["'self'", "data:", "blob:"],
+        connectSrc: ["'self'", "https://tiles.openfreemap.org"],
+        workerSrc: ["'self'", "blob:"],
+        childSrc: ["'self'", "blob:"],
+        fontSrc: ["'self'", "data:"],
+        objectSrc: ["'none'"],
+        frameAncestors: ["'none'"],
+        baseUri: ["'self'"],
+        formAction: ["'self'"],
+        upgradeInsecureRequests: IS_PROD ? [] : null,
+      },
+    },
+    strictTransportSecurity: IS_PROD,
+  }),
+);
+
+app.use(express.json({ limit: "100kb" }));
 app.use(cookieParser());
 
 app.use("/uploads", uploadsRouter);

@@ -2,11 +2,20 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
+// Alleen interne paden toestaan (voorkomt open redirects via ?redirect=).
+// "//evil.com" en "/\evil.com" lezen browsers als externe URL, dus die weigeren we.
+function safeRedirect(value: string | null): string {
+  if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {
+    return "/kaart";
+  }
+  return value;
+}
+
 export default function AuthPage() {
   const { user, login, register } = useAuth();
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const redirect = params.get("redirect") || "/kaart";
+  const redirect = safeRedirect(params.get("redirect"));
 
   const [mode, setMode] = useState<"login" | "register">(
     params.get("mode") === "register" ? "register" : "login",
@@ -101,7 +110,15 @@ export default function AuthPage() {
             </div>
             <div>
               <label>Wachtwoord</label>
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required />
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={mode === "register" ? "Minstens 8 tekens" : "••••••••"}
+                minLength={mode === "register" ? 8 : undefined}
+                autoComplete={mode === "register" ? "new-password" : "current-password"}
+                required
+              />
             </div>
             <button className="btn btn-primary btn-block" disabled={busy}>
               {busy ? "Bezig…" : mode === "login" ? "Inloggen" : "Account aanmaken"}

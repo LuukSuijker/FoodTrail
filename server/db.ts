@@ -85,6 +85,7 @@ addColumn("users", "plan", "TEXT NOT NULL DEFAULT 'free'");
 addColumn("users", "plus_until", "TEXT");
 addColumn("users", "plus_auto_renew", "INTEGER NOT NULL DEFAULT 0");
 addColumn("users", "billing_interval", "TEXT");
+addColumn("users", "token_version", "INTEGER NOT NULL DEFAULT 0");
 
 // Oude payments-tabel (NOT NULL + ON DELETE CASCADE) ombouwen naar de bewaar-variant.
 // SQLite kan constraints niet wijzigen, dus: nieuwe tabel, data kopiëren, omwisselen.

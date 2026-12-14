@@ -35,6 +35,7 @@ export const api = {
       body: JSON.stringify({ email, password }),
     }),
   logout: () => request<{ ok: true }>("/api/auth/logout", { method: "POST" }),
+  logoutAll: () => request<{ ok: true }>("/api/auth/logout-all", { method: "POST" }),
   me: () => request<{ user: User }>("/api/auth/me"),
   updateProfile: (name: string) =>
     request<{ user: User }>("/api/auth/profile", { method: "PUT", body: JSON.stringify({ name }) }),
